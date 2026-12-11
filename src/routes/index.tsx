@@ -1,23 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, ArrowUpRight, Waves, Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Eyebrow, QuoteLink, TrustBar, Reviews, FinalCTA } from '@/components/oasis/site';
+import { images, services, pageHead } from '@/lib/oasis';
+export const Route = createFileRoute('/')({ head: () => pageHead('Cuidamos de tu piscina', 'Mantenimiento y rehabilitación de piscinas en Madrid. Atención personalizada, 5,0/5 en Google y presupuesto sin compromiso.'), component: Home });
+function Home() { return <><section className="home-hero"><img className="hero-photo" src={images.hero} alt="Piscina moderna con agua azul cristalina" fetchPriority="high"/><div className="hero-shade"/><div className="container home-hero-content"><Eyebrow>MANTENIMIENTO Y REHABILITACIÓN EN MADRID</Eyebrow><h1>Tu piscina,<br/>en las mejores<br/><span>manos.</span></h1><p>Nos encargamos del mantenimiento, reparación y rehabilitación de tu piscina. Tú, de disfrutarla.</p><div className="hero-buttons"><QuoteLink/><Button asChild variant="heroOutline" size="lg"><Link to="/servicios">Descubrir servicios<ArrowRight/></Link></Button></div><div className="hero-mini"><span className="stars">★★★★★</span><span>5,0 en Google · 16 reseñas</span></div></div><div className="hero-bottom"><span><Waves size={19}/>El cuidado se nota. La tranquilidad también.</span><Link to="/servicios">EXPLORA OASIS<ArrowRight size={17}/></Link></div></section><TrustBar/><section className="section services-preview"><div className="container"><div className="section-heading"><div><Eyebrow>LO QUE HACEMOS</Eyebrow><h2>Todo lo que tu piscina necesita.<br/><span>Y la tranquilidad que tú mereces.</span></h2></div><Link to="/servicios" className="text-link">Todos nuestros servicios<ArrowUpRight size={18}/></Link></div><div className="service-card-grid">{services.slice(0,3).map((s,i) => <Link to="/servicios" className="service-card" key={s.title}><div className="service-image"><img src={s.image} alt={s.title} loading="lazy"/><span>0{i+1}</span><div className="image-arrow"><ArrowUpRight/></div></div><h3>{s.title}</h3><p>{s.short}</p></Link>)}</div><div className="more-services">{services.slice(3).map(s => <Link to="/servicios" key={s.title}><Waves size={20}/>{s.title}<ArrowUpRight size={18}/></Link>)}</div></div></section><section className="about-band"><div className="container about-grid"><div className="about-image"><img src={images.garden} alt="Piscina limpia rodeada de jardín" loading="lazy"/><div className="photo-caption"><Waves/><span>El cuidado está<br/><strong>en los detalles.</strong></span></div></div><div className="about-copy"><Eyebrow>ASÍ SOMOS EN OASIS</Eyebrow><h2>Nos importa el resultado.<br/>Y también cómo<br/>llegamos a él.</h2><p>Una piscina impecable empieza con alguien que se preocupa de verdad. Escuchamos lo que necesitas y cuidamos cada detalle, de principio a fin.</p><p>Atención cercana, trabajos limpios y un compromiso claro: hacer las cosas bien.</p><div className="about-checks"><span><Check/>Atención personalizada</span><span><Check/>Cuidado en cada trabajo</span></div><Button asChild variant="outline" size="lg"><Link to="/sobre-nosotros">Conócenos<ArrowUpRight/></Link></Button></div></div></section><section className="section"><div className="container"><div className="section-heading"><div><Eyebrow>INSPIRACIÓN PARA TU PISCINA</Eyebrow><h2>Espacios que invitan a disfrutar.</h2></div><p className="heading-description">Agua cristalina, acabados cuidados y piscinas con una nueva vida.</p></div><div className="portfolio-grid"><figure><img src={images.house} alt="Piscina residencial con acabados claros" loading="lazy"/><figcaption>Una nueva vida para tu piscina <ArrowUpRight/></figcaption></figure><figure><img src={images.sunset} alt="Piscina con agua limpia al atardecer" loading="lazy"/><figcaption>El placer de tenerlo todo a punto <ArrowUpRight/></figcaption></figure></div><p className="gallery-note">Fotografías de inspiración para esta demostración; no corresponden a trabajos de Piscinas Oasis.</p></div></section><Reviews/><FinalCTA/></>; }

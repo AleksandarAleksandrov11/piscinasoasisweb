@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the four public pages in separate TanStack leaf routes and the shared navigation/footer in the root shell, so every page has its own URL and metadata.
+- Keep the quote assistant client-only with pure validation helpers and an explicitly simulated confirmation, because this demo must not send or persist requests.
+- Reference media through committed asset JSON pointers and centralize reusable content and image references in a browser-safe module.
