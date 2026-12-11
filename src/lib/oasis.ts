@@ -1,9 +1,9 @@
-import logo from '@/assets/logo.asset.json';
-import hero from '@/assets/piscina-moderna.asset.json';
-import garden from '@/assets/piscina-jardin.asset.json';
-import house from '@/assets/piscina-vivienda.asset.json';
-import sunset from '@/assets/piscina-principal.asset.json';
-export const images = { logo: logo.url, hero: hero.url, garden: garden.url, house: house.url, sunset: sunset.url };
+// URL pública del sitio (para sitemap, canonical y vistas previas al compartir).
+// En Vercel se toma del dominio de producción; se puede fijar con VITE_SITE_URL.
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://piscinasoasis.vercel.app').replace(/\/$/, '');
+export const images = { logo: '/images/piscinas-oasis-logo.png', hero: '/images/piscina-moderna.jpg', garden: '/images/piscina-jardin.jpg', house: '/images/piscina-vivienda.jpg', sunset: '/images/piscina-principal.jpg' };
+export const ogImage = { url: `${SITE_URL}/og-image.jpg`, width: '1200', height: '630', alt: 'Piscina moderna con agua azul cristalina · Piscinas Oasis' };
+export const sitePages = ['/', '/servicios', '/sobre-nosotros', '/contacto'] as const;
 export const company = { phone: '634 70 13 32', tel: 'tel:+34634701332', address: 'C. de Ocaña, 187, Latina, 28047 Madrid', instagram: 'https://www.instagram.com/piscinas__oasis__/' };
 export const services = [
  { title: 'Mantenimiento de piscinas', short: 'El cuidado que tu piscina necesita, durante todo el año.', description: 'Cuidamos el agua y revisamos tu piscina para que puedas disfrutarla con tranquilidad. Un mantenimiento personalizado, adaptado a sus necesidades.', benefits: ['Control y equilibrio del agua', 'Limpieza y cuidado periódico', 'Revisión del sistema de filtración'], image: images.garden },
@@ -18,7 +18,33 @@ export const reviews = [
  { name: 'Arantxa González Sánchez', initials: 'AG', text: 'Muy contentos con el trabajo de Alexander. Presupuesto rápido y acorde al trabajo. Ha realizado un trabajo de limpieza con tratamiento especial, lechada, arreglo, mantenimiento y puesta en marcha impecable.' },
  { name: 'Yessica Chavarrías López', initials: 'YC', text: 'Alexander es el mejor!! En todo momento ha estado pendiente de todo y el trabajo ha sido perfecto. Súper profesional!' },
 ];
-export function pageHead(title: string, description: string) { return { meta: [{ title: `${title} | Piscinas Oasis · Madrid` }, { name: 'description', content: description }, { property: 'og:title', content: `${title} | Piscinas Oasis` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }; }
+export function pageHead(title: string, description: string, path: string = '/') {
+ const url = `${SITE_URL}${path === '/' ? '/' : path}`;
+ const fullTitle = `${title} | Piscinas Oasis · Madrid`;
+ return {
+  meta: [
+   { title: fullTitle },
+   { name: 'description', content: description },
+   { property: 'og:title', content: fullTitle },
+   { property: 'og:description', content: description },
+   { property: 'og:type', content: 'website' },
+   { property: 'og:url', content: url },
+   { property: 'og:site_name', content: 'Piscinas Oasis' },
+   { property: 'og:locale', content: 'es_ES' },
+   { property: 'og:image', content: ogImage.url },
+   { property: 'og:image:secure_url', content: ogImage.url },
+   { property: 'og:image:type', content: 'image/jpeg' },
+   { property: 'og:image:width', content: ogImage.width },
+   { property: 'og:image:height', content: ogImage.height },
+   { property: 'og:image:alt', content: ogImage.alt },
+   { name: 'twitter:card', content: 'summary_large_image' },
+   { name: 'twitter:title', content: fullTitle },
+   { name: 'twitter:description', content: description },
+   { name: 'twitter:image', content: ogImage.url },
+  ],
+  links: [{ rel: 'canonical', href: url }],
+ };
+}
 export const quoteFields = ['name', 'phone', 'service', 'location', 'details'] as const;
 export type QuoteField = typeof quoteFields[number];
 export type QuoteData = Record<QuoteField, string>;
